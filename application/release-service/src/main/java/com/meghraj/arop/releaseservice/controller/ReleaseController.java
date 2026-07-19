@@ -24,16 +24,9 @@ public class ReleaseController {
         return releaseService.deploy(request);
     }
 
-    @GetMapping("/deployments")
-    public List<Release> getAllDeployments() {
-        return releaseService.getAllDeployments();
-    }
-
     @GetMapping("/deployments/{deploymentId}")
-    public Optional<Release> getDeploymentById(
-            @PathVariable String deploymentId) {
-
-        return releaseService.getDeploymentById(deploymentId);
+    public Release getDeploymentById(@PathVariable String deploymentId) {
+    return releaseService.getDeploymentById(deploymentId);
     }
 
     @DeleteMapping("/deployments/{deploymentId}")

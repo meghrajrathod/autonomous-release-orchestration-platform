@@ -13,7 +13,7 @@ public interface ReleaseService {
 
     List<Release> getAllDeployments();
 
-    Optional<Release> getDeploymentById(String deploymentId);
+    Release getDeploymentById(String deploymentId);
 
     boolean deleteDeploymentById(String deploymentId);
 }

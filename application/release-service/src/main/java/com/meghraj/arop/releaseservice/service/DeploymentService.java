@@ -3,11 +3,11 @@ package com.meghraj.arop.releaseservice.service;
 import com.meghraj.arop.releaseservice.dto.request.DeployRequest;
 import com.meghraj.arop.releaseservice.dto.response.DeployResponse;
 import com.meghraj.arop.releaseservice.entity.Release;
+import com.meghraj.arop.releaseservice.exception.ResourceNotFoundException;
 import com.meghraj.arop.releaseservice.repository.ReleaseRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -50,8 +50,12 @@ public class DeploymentService implements ReleaseService {
     }
 
     @Override
-    public Optional<Release> getDeploymentById(String deploymentId) {
-        return releaseRepository.findByDeploymentId(deploymentId);
+    public Release getDeploymentById(String deploymentId) {
+
+        return releaseRepository.findByDeploymentId(deploymentId)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Deployment not found: " + deploymentId));
     }
 
     @Override
