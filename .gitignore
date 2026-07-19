@@ -1,0 +1,48 @@
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Environment Variables
+.env
+.env.*
+
+# Node.js
+node_modules/
+
+# Java
+target/
+*.class
+*.jar
+
+# Docker
+*.tar
+
+# Kubernetes
+*.kubeconfig
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Temporary Files
+tmp/
+temp/
+
+# AWS CLI
+.aws/
+
+# Misc
+*.swp
+*.bak
